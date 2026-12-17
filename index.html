@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noarchive"><meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#180c1b"><meta name="description" content="A little surprise for midnight.">
+<title>When the Clock Turns</title>
+<style>
+:root{color-scheme:dark;--ink:#fff1e8;--soft:#e1bac4;--gold:#f5bd91;--rose:#ef809d;--night:#180c1b}
+*{box-sizing:border-box}body{margin:0;background:var(--night);color:var(--ink);font-family:system-ui,sans-serif} [hidden]{display:none!important}
+.sky{position:fixed;inset:0;pointer-events:none;overflow:hidden;background:radial-gradient(ellipse at 50% 37%,#582139 0%,#2c142a 38%,#160c19 76%);transition:background-color 1s}
+.sky::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,transparent 0 4px,#180c1b22 5px 6px);opacity:.22}
+.dust,.shower{position:absolute;inset:0;overflow:hidden}.dust i,.shower i{position:absolute;display:block}.dust i{width:var(--size);height:var(--size);border-radius:50%;background:#ffd9b0;left:var(--x);top:var(--y);opacity:.35;animation:breathe var(--speed) var(--delay) ease-in-out infinite alternate}
+@keyframes breathe{to{opacity:.86;transform:translateY(-7px)}}
+.stage{position:relative;min-height:100svh;display:grid;place-items:center;text-align:center;padding:max(14px,env(safe-area-inset-top)) max(18px,env(safe-area-inset-right)) max(14px,env(safe-area-inset-bottom)) max(18px,env(safe-area-inset-left))}
+.stage::before{content:"";position:absolute;inset:clamp(8px,3.1vw,30px);border:1px solid #ffd9b92d;border-radius:28px;pointer-events:none}
+.panel{width:min(100%,38rem);display:grid;justify-items:center;gap:clamp(9px,2vh,22px);padding:2px 0}
+.eyebrow{font-size:.875rem;letter-spacing:.24em;text-transform:uppercase;color:var(--gold);margin:0}
+.emblem{width:clamp(92px,23svh,174px);max-width:48vw;aspect-ratio:1;position:relative;display:grid;place-items:center;isolation:isolate}
+.emblem::before,.emblem::after{content:"";position:absolute;inset:9%;border-radius:50%;border:1px solid #ffd9ba44}
+.emblem::before{inset:4%;border:1px dashed #ffbb9890;animation:orbit 34s linear infinite}.emblem::after{box-shadow:0 0 45px #fa799f22,inset 0 0 28px #fa799f17}
+.emblem svg{width:57%;overflow:visible;filter:drop-shadow(0 4px 18px #fb769e60);animation:float 4s ease-in-out infinite}
+@keyframes orbit{to{transform:rotate(1turn)}}@keyframes float{50%{transform:translateY(-4px) scale(1.045)}}
+h1,h2{margin:0;font-family:Georgia,serif;font-weight:400;letter-spacing:-.045em;text-wrap:balance}
+h1{font-size:clamp(2.45rem,8.8vw,5.1rem);line-height:.98}.sub{margin:0;color:var(--soft);font-size:1rem;line-height:1.4;text-wrap:balance}
+.clock{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(5px,1.8vw,11px);width:min(100%,31rem)}
+.tick{display:grid;gap:4px;padding:clamp(7px,1.55svh,16px) 2px;border-radius:13px;border:1px solid #f8d0ab35;background:#1c0d1dcc}
+.digit{font-family:Georgia,serif;font-variant-numeric:tabular-nums;font-size:clamp(1.65rem,7.7vw,3.25rem);line-height:1.05;color:var(--ink)}
+.unit{font-size:.875rem;color:var(--soft)}.date{color:var(--gold);font-size:.875rem;margin:0}
+.reveal{animation:arrive 850ms ease both}.year{font-size:clamp(3.8rem,14vw,8.1rem);line-height:.89;color:#ffd4b6;text-shadow:0 0 36px #fa799f44}.wish{font-family:Georgia,serif;font-size:clamp(1.4rem,4.2vw,2rem);margin:0}
+button{appearance:none;border:1px solid #ffdbc2;border-radius:999px;padding:11px 22px;min-height:44px;background:#f5bd91;color:#321729;font:600 1rem system-ui;cursor:pointer;transition:transform .2s,background .2s}button:hover{background:#ffdbc2;transform:translateY(-2px)}button:focus-visible{outline:2px solid white;outline-offset:4px}
+.shower i{left:var(--x);top:50%;width:8px;height:13px;border-radius:90% 30% 90% 25%;background:var(--color);opacity:0;animation:fall var(--speed) var(--delay) ease-out both}
+@keyframes fall{0%{opacity:0;transform:translate(0,12svh) rotate(0)}15%{opacity:.85}100%{opacity:0;transform:translate(var(--drift),-57svh) rotate(var(--spin))}}@keyframes arrive{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:none}}
+dialog{color:var(--ink);width:min(calc(100% - 36px),28rem);max-height:calc(100svh - 36px);border:1px solid #eab49c9c;background:#32192e;border-radius:24px;padding:clamp(20px,6vw,38px);text-align:center;box-shadow:0 20px 80px #170914b3}
+dialog[open]{animation:arrive .35s ease both}dialog::backdrop{background:#100812c7;backdrop-filter:blur(7px)}dialog h2{font-size:clamp(2rem,7vw,2.7rem)}dialog p{line-height:1.55;margin:14px 0;color:var(--soft)}dialog .sign{font-family:Georgia,serif;color:var(--gold);font-size:1.2rem}dialog button{margin-top:4px}
+@media(max-height:510px){.panel{gap:8px}.emblem{width:72px}h1{font-size:clamp(2rem,8vw,3.25rem)}.year{font-size:clamp(3.1rem,11vw,4.2rem)}.tick{padding:4px 2px}.stage::before{inset:6px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.shower{display:none!important}}
+
+.stage::before{border-color:#f4cba94a}
+.sky .moon{position:absolute;inset:0;width:100%;height:100%;opacity:.36;overflow:hidden}
+#before .emblem{border:0;background:transparent;padding:0;min-height:0;border-radius:50%;color:inherit}
+#before .emblem:hover{background:transparent;transform:none}
+#before .sub{min-height:2.8em;align-content:center; max-width:29ch}
+.constellation{position:relative;width:min(70vw,clamp(184px,35svh,310px));aspect-ratio:2 / 1;isolation:isolate;margin:1px 0}
+.constellation svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.trace{fill:none;stroke:#ffd4a9;stroke-width:1.7;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .9s cubic-bezier(.18,.7,.4,1);filter:drop-shadow(0 0 4px #ff996b)}
+.trace.on{stroke-dashoffset:0}.trace-base{fill:#e86b9610;stroke:#ffd4a940;stroke-width:1;stroke-dasharray:1 5;stroke-linecap:round}
+.star{position:absolute;left:var(--x);top:var(--y);transform:translate(-50%,-50%);display:grid;place-items:center;width:44px;height:44px;min-height:44px;padding:0;background:#34182ccf;border:1px solid #ffd1a77a;border-radius:50%;color:#ffe5cc;box-shadow:0 0 15px #ff966d32;font-size:1.05rem}
+.star:hover{transform:translate(-50%,-50%);background:#61344b}.star[aria-pressed="true"]{color:#35192e;background:#ffd4a9;box-shadow:0 0 20px #ffbe7ca0}
+.star .inner{font-size:1.2rem;line-height:1}.star:not([aria-pressed="true"]) .inner{animation:breathe 2.1s ease infinite alternate}
+.caption{margin:0;min-height:2.6em;display:grid;align-content:center;width:min(100%,33ch);font-size:1rem;line-height:1.3;font-family:Georgia,serif;color:#f5d0c7}
+.controls{min-height:44px;display:grid;place-items:center}
+#after{gap:clamp(7px,1.65svh,17px)}#after .year{line-height:1}.letter-open{animation:arrive .5s ease both}
+.letter-line{display:block;margin-top:8px;color:var(--gold);font-size:1.05rem}
+@media(max-height:510px){.constellation{width:min(54vw,200px)}#after{gap:5px}.caption{min-height:2.4em}.wish{font-size:1.25rem}}
+@media(prefers-reduced-motion:reduce){.trace{transition:none}}
+</style>
+</head>
+<body>
+<div class="sky" aria-hidden="true"><svg class="moon" viewBox="0 0 600 750" preserveAspectRatio="xMidYMid slice"><g fill="none" stroke="#ffd4ae" stroke-opacity=".25"><circle cx="303" cy="350" r="242"/><circle cx="303" cy="350" r="262" stroke-dasharray="1 8"/><ellipse cx="302" cy="350" rx="277" ry="112" transform="rotate(-26 302 350)"/></g></svg><div class="dust" id="dust"></div><div class="shower" id="shower"></div></div>
+<main class="stage">
+<section class="panel" id="before" aria-labelledby="count-title">
+<p class="eyebrow">For you, always</p>
+<button class="emblem" type="button" id="heart-clock" aria-label="Tap the heart for a little clue">
+<svg viewBox="0 0 100 100" fill="none"><defs><linearGradient id="warm" x1="10" y1="10" x2="90" y2="90" gradientUnits="userSpaceOnUse"><stop stop-color="#ffd6aa"/><stop offset="1" stop-color="#e7799d"/></linearGradient></defs><path d="M50 79C44 74 13 55 13 34c0-12 9-20 20-20 7 0 13 4 17 10 4-6 10-10 17-10 11 0 20 8 20 20 0 21-31 40-37 45Z" fill="#6b2945" stroke="url(#warm)" stroke-width="2.2"/><path d="M50 28v21l12 8" stroke="#ffd4a7" stroke-width="2.5" stroke-linecap="round"/><circle cx="50" cy="49" r="3.4" fill="#ffd4a7"/><path d="M28 31q3-6 9-6" stroke="#ffd4a7" stroke-opacity=".63" stroke-width="2" stroke-linecap="round"/></svg>
+</button>
+<h1 id="count-title">When the<br>clock turns.</h1>
+<p class="sub" id="clue" aria-live="polite">A little surprise for you at midnight.<br>Tap the heart for a clue.</p>
+<div class="clock" role="timer" aria-label="Time until our anniversary" aria-live="off">
+<div class="tick"><span class="digit" id="days">00</span><span class="unit">Days</span></div>
+<div class="tick"><span class="digit" id="hours">00</span><span class="unit">Hours</span></div>
+<div class="tick"><span class="digit" id="minutes">00</span><span class="unit">Minutes</span></div>
+<div class="tick"><span class="digit" id="seconds">00</span><span class="unit">Seconds</span></div>
+</div>
+<p class="date">18 December · 12:00 a.m. Sri Lanka time</p>
+</section>
+<section class="panel reveal" id="after" aria-labelledby="year" hidden>
+<p class="eyebrow">18 December 2026</p>
+<h1 class="year" id="year" tabindex="-1">1 year</h1>
+<p class="wish">Happy anniversary, my love.</p>
+<div class="constellation" aria-label="Our little constellation">
+<svg viewBox="0 0 300 150" aria-hidden="true">
+<path class="trace-base" d="M150 132 C88 100 23 58 53 25 C75 1 123 8 150 41 C177 8 225 1 247 25 C277 58 212 100 150 132 Z"/>
+<path class="trace" pathLength="1" id="trace-0" d="M150 41 C123 8 75 1 53 25 C33 47 62 78 99 102"/>
+<path class="trace" pathLength="1" id="trace-1" d="M150 41 C177 8 225 1 247 25 C267 47 238 78 201 102"/>
+<path class="trace" pathLength="1" id="trace-2" d="M99 102 Q125 119 150 132 Q175 119 201 102"/>
+</svg>
+<button class="star" type="button" id="star-0" style="--x:19%;--y:25%" aria-label="First star: the beginning" aria-pressed="false"><span class="inner" aria-hidden="true">1</span></button>
+<button class="star" type="button" id="star-1" style="--x:81%;--y:25%" aria-label="Second star: today" aria-pressed="false"><span class="inner" aria-hidden="true">2</span></button>
+<button class="star" type="button" id="star-2" style="--x:50%;--y:84%" aria-label="Third star: what comes next" aria-pressed="false"><span class="inner" aria-hidden="true">3</span></button>
+</div>
+<p class="caption" id="caption" aria-live="polite">Tap the three stars to draw our heart.</p>
+<div class="controls"><button id="open" class="letter-open" type="button" hidden>Open my letter</button></div>
+</section>
+</main>
+<dialog id="letter" aria-labelledby="letter-title">
+<p class="eyebrow">A note for you</p>
+<h2 id="letter-title">My favourite part</h2>
+<p>My favourite part of this year wasn’t one big moment. It was all the little moments that felt better because I got to share them with you.</p>
+<p>One year in, and I still get happy when your name lights up my phone. Here’s to more ordinary days together.</p>
+<p class="sign"><span class="letter-line" lang="ta">இன்னும் நிறைய நாட்கள், உன்னோடு.</span>With love, Gopi</p>
+<form method="dialog"><button autofocus type="submit">Close letter</button></form>
+</dialog>
+<script>
+"use strict";
+const midnight = Date.parse("2026-12-18T00:00:00+05:30");
+const id = (name) => document.getElementById(name);
+const digits = ["days","hours","minutes","seconds"].map(id);
+const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)");
+function decorate(where, count, celebration) {
+  const el = id(where);
+  if (reduceMotion.matches) return;
+  for (let i=0; i<count; i++) {
+    const dot=document.createElement("i");
+    const s=dot.style;
+    s.setProperty("--x",((i*71.37)%100).toFixed(2)+"%");
+    s.setProperty("--y",((i*43.23)%100).toFixed(2)+"%");
+    s.setProperty("--delay",(celebration?(i%12)*.065:-(i%9)*.45)+"s");
+    s.setProperty("--speed",(2.7+(i%7)*.39)+"s");
+    s.setProperty("--size",(1+(i%3)*.7)+"px");
+    s.setProperty("--drift",(-110+(i*31)%220)+"px");
+    s.setProperty("--spin",(65+(i*53)%290)+"deg");
+    s.setProperty("--color",["#f5bd91","#ef809d","#fff1d7"][i%3]);
+    el.append(dot);
+  }
+}
+let timer, finished=false;
+function tick(now=Date.now()) {
+  if (finished) return;
+  const left=midnight-now;
+  if(left<=0) {
+    finished=true;
+    clearTimeout(timer);
+    const moveFocus=id("before").contains(document.activeElement);
+    id("before").hidden=true;
+    id("after").hidden=false;
+    if(moveFocus) id("year").focus();
+    decorate("shower",35,true);
+    return;
+  }
+  let t=Math.ceil(left/1000);
+  const numbers=[Math.floor(t/86400),Math.floor(t/3600)%24,Math.floor(t/60)%60,t%60];
+  digits.forEach((el,index)=>{const value=String(numbers[index]).padStart(2,"0");if(el.textContent!==value)el.textContent=value;});
+  clearTimeout(timer);
+  timer=setTimeout(tick,left%1000||1000);
+}
+id("heart-clock").addEventListener("click",()=>{
+  id("clue").textContent="Look for three stars when the clock turns.";
+});
+const found=new Set();
+const lines=[
+  "The beginning: one December became ours.",
+  "Today: your name still makes me smile.",
+  "Next: more ordinary days with you, please."
+];
+for(let i=0;i<3;i++){
+  id("star-"+i).addEventListener("click",()=>{
+    const star=id("star-"+i);
+    const isNew=!found.has(i);
+    found.add(i);
+    star.setAttribute("aria-pressed","true");
+    star.querySelector(".inner").textContent="♥";
+    id("trace-"+i).classList.add("on");
+    id("caption").textContent=lines[i];
+    if(isNew && found.size===3){
+      id("open").hidden=false;
+      id("shower").replaceChildren();
+      decorate("shower",35,true);
+    }
+  });
+}
+id("open").addEventListener("click",()=>id("letter").showModal());
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)tick();});
+window.addEventListener("pageshow",()=>tick());
+decorate("dust",40,false);tick();
+</script>
+</body></html>
+
